@@ -1,84 +1,151 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14.0+-blue?logo=apple&logoColor=white" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Swift-5.9-orange?logo=swift&logoColor=white" alt="Swift 5.9">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/OmniVoice-646_languages-green" alt="646 languages">
+  <img src="https://img.shields.io/badge/License-Apache_2.0-red" alt="Apache 2.0">
+</p>
+
 # OmniVoice Mac
 
-Native macOS application for [OmniVoice](https://github.com/k2-fsa/OmniVoice) — zero-shot multilingual text-to-speech supporting 646 languages.
+**Native macOS-приложение для генерации речи** на базе [OmniVoice](https://github.com/k2-fsa/OmniVoice) — zero-shot мультиязычной TTS-модели с поддержкой **646 языков**.
 
-## Features
+> *[English version below](#english)*
 
-- **Voice Cloning** — clone any voice from a short audio sample
-- **Voice Design** — describe a voice with attributes (gender, age, pitch, accent, style)
-- **Auto Voice** — model automatically selects a voice
-- Non-verbal tags: `[laughter]`, `[sigh]`, `[surprise-ah]`, etc.
-- Inline audio player with export to WAV
-- Generation history with persistence
-- Voice profile presets (save/load)
-- Full control over generation parameters (diffusion steps, guidance scale, speed, temperatures)
+---
 
-## Requirements
+## Возможности
 
-- macOS 14.0+
-- Python 3.10+ (Homebrew recommended)
-- ~2 GB disk space for the model (auto-downloaded on first run)
+| Режим | Описание |
+|-------|----------|
+| **Voice Cloning** | Клонирование голоса по короткому аудио-образцу |
+| **Voice Design** | Описание голоса атрибутами: пол, возраст, тембр, акцент, стиль |
+| **Auto Voice** | Модель сама выбирает подходящий голос |
 
-## Setup
+**Дополнительно:**
+- Невербальные теги: `[laughter]`, `[sigh]`, `[surprise-ah]` и др.
+- Встроенный аудиоплеер с экспортом в WAV
+- История генераций с сохранением на диск
+- Профили голосов (сохранение/загрузка пресетов)
+- Полный контроль параметров генерации (шаги диффузии, guidance scale, скорость, температуры)
 
-### 1. Install Python backend
+## Требования
+
+| Требование | Минимум |
+|-----------|---------|
+| macOS | 14.0 (Sonoma) |
+| Python | 3.10+ (рекомендуется Homebrew) |
+| Диск | ~2 ГБ для модели (скачается автоматически) |
+| xcodegen | для генерации Xcode-проекта |
+
+## Установка и запуск
+
+### 1. Установка Python-бэкенда
 
 ```bash
 bash backend/setup.sh
 ```
 
-This creates a virtual environment and installs OmniVoice + FastAPI.
+Скрипт создаёт виртуальное окружение и устанавливает OmniVoice + FastAPI.
 
-### 2. Build the app
+### 2. Сборка приложения
 
 ```bash
-# Generate Xcode project (requires xcodegen)
+# Генерация Xcode-проекта
 xcodegen generate
 
-# Build Release (Debug is broken in Xcode 16+)
+# Сборка (только Release — Debug сломан в Xcode 16+)
 xcodebuild -project OmniVoiceMac.xcodeproj -scheme OmniVoiceMac -configuration Release build
 ```
 
-### 3. Run
+### 3. Запуск
 
 ```bash
 open ~/Library/Developer/Xcode/DerivedData/OmniVoiceMac-*/Build/Products/Release/OmniVoice.app
 ```
 
-The app automatically starts the Python backend server and loads the model on launch.
+Приложение автоматически запускает Python-сервер и загружает модель при старте.
 
-## Architecture
+## Архитектура
 
 ```
 OmniVoiceMac/
-├── OmniVoiceMac/          # SwiftUI frontend
-│   ├── Models/            # AppState, data models
-│   ├── Services/          # ProcessManager, BackendService, AudioManager
-│   └── Views/             # All UI views
-├── backend/               # Python FastAPI server
-│   ├── server.py          # API endpoints
-│   ├── setup.sh           # Auto-setup script
-│   └── test_server.py     # Backend tests
-├── Tests/                 # Swift unit tests
-├── Package.swift          # SPM package
-└── project.yml            # xcodegen config
+├── OmniVoiceMac/              # SwiftUI-фронтенд
+│   ├── Models/                # Состояние приложения, модели данных
+│   ├── Services/              # ProcessManager, BackendService, AudioManager
+│   └── Views/                 # Все UI-экраны
+├── backend/                   # Python FastAPI-сервер
+│   ├── server.py              # API-эндпоинты
+│   ├── setup.sh               # Скрипт автоустановки
+│   └── test_server.py         # Тесты бэкенда
+├── Tests/                     # Swift unit-тесты
+├── Package.swift              # SPM-пакет
+└── project.yml                # Конфигурация xcodegen
 ```
 
-## API Endpoints
+### Взаимодействие компонентов
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/health` | GET | Server status, model loaded state |
-| `/generate/auto` | POST | Auto voice generation |
-| `/generate/design` | POST | Voice design generation |
-| `/generate/clone` | POST | Voice cloning (multipart) |
+```
+┌─────────────────────┐     HTTP/REST      ┌──────────────────────┐
+│   SwiftUI App       │ ◄──────────────── │   FastAPI Server      │
+│   (macOS 14+)       │   localhost:8765   │   (Python + PyTorch)  │
+│                     │   Bearer Token     │                      │
+│  - Auto Voice       │ ──────────────► │  - OmniVoice Model   │
+│  - Voice Design     │                    │  - 24kHz, float16    │
+│  - Voice Cloning    │   WAV audio back   │  - CPU inference     │
+│  - Audio Player     │ ◄──────────────── │                      │
+└─────────────────────┘                    └──────────────────────┘
+```
 
-## Known Issues
+## API
 
-- MPS (Apple Silicon GPU) produces corrupted audio — using CPU fallback ([k2-fsa/OmniVoice#31](https://github.com/k2-fsa/OmniVoice/issues/31))
-- Generation takes ~17s on CPU with 16 steps, ~42s with 32 steps
-- Xcode 16+ Debug builds use blank executor — must use Release configuration
+| Эндпоинт | Метод | Описание |
+|----------|-------|----------|
+| `/health` | GET | Статус сервера, загружена ли модель |
+| `/generate/auto` | POST | Генерация с автоматическим голосом |
+| `/generate/design` | POST | Генерация с описанием голоса |
+| `/generate/clone` | POST | Клонирование голоса (multipart) |
 
-## License
+## Известные ограничения
 
-Apache 2.0 (same as OmniVoice)
+| Проблема | Статус | Workaround |
+|----------|--------|------------|
+| MPS (Apple Silicon GPU) даёт corrupted аудио | Баг в OmniVoice ([#31](https://github.com/k2-fsa/OmniVoice/issues/31)) | Используем CPU |
+| Генерация ~17с (16 шагов) / ~42с (32 шага) | Ограничение CPU | Уменьшить `num_step` |
+| Xcode 16+ Debug build не работает | Баг blank executor | Только Release-сборка |
+
+## Тесты
+
+```bash
+# Swift unit-тесты (17 тестов)
+swift test
+
+# Python-тесты бэкенда
+cd backend && pytest test_server.py -v
+```
+
+## Лицензия
+
+Apache 2.0 (аналогично OmniVoice)
+
+---
+
+<a name="english"></a>
+
+## English
+
+Native macOS application for [OmniVoice](https://github.com/k2-fsa/OmniVoice) — zero-shot multilingual text-to-speech supporting 646 languages.
+
+**Features:** Voice Cloning, Voice Design, Auto Voice, non-verbal tags, audio player, generation history, voice profiles.
+
+**Quick start:**
+```bash
+bash backend/setup.sh
+xcodegen generate
+xcodebuild -project OmniVoiceMac.xcodeproj -scheme OmniVoiceMac -configuration Release build
+open ~/Library/Developer/Xcode/DerivedData/OmniVoiceMac-*/Build/Products/Release/OmniVoice.app
+```
+
+**Known issues:** MPS produces corrupted audio (CPU fallback used), generation takes ~17s on CPU with 16 steps.
+
+See the Russian section above for full documentation.
