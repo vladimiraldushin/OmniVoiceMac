@@ -1,0 +1,51 @@
+name: OmniVoiceMac
+options:
+  bundleIdPrefix: com.aldushin
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  OmniVoiceMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: OmniVoiceMac
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aldushin.OmniVoiceMac
+        PRODUCT_NAME: OmniVoice
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: OmniVoiceMac/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OmniVoiceMac/OmniVoiceMac.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_PREVIEWS: NO
+    postCompileScripts:
+      - script: |
+          mkdir -p "${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend"
+          cp -R "${SRCROOT}/backend/" "${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend/"
+          chmod +x "${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend/setup.sh"
+        name: "Copy Backend Files"
+        basedOnDependencyAnalysis: false
+    # Info.plist is managed manually, referenced via INFOPLIST_FILE setting
+
+  OmniVoiceMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: OmniVoiceMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aldushin.OmniVoiceMacTests
+        SWIFT_VERSION: "5.9"

@@ -1,0 +1,499 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09CA8C0D0F55C921F5889DB7 /* NonVerbalToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9210E0E513E45D8ACA0EAD09 /* NonVerbalToolbar.swift */; };
+		0FBBD261AAF2AAF4907D1FB3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6265BDE10D403B3439F07AA /* ContentView.swift */; };
+		3127D099F90D6E9EE6AB58F5 /* ProcessManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC87E07F98F2FF54CEE28C35 /* ProcessManager.swift */; };
+		48315DFA3C7647A8DD5F9C02 /* AutoVoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBC1D9E1370ECAC273A845B /* AutoVoiceView.swift */; };
+		57FD8E9508D3E6D9AD260E43 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C44E253E09D2E40B036DD9A8 /* SetupView.swift */; };
+		5D7613AB7D3878B735A9A3EC /* GenerationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD15C3920441AF632481061F /* GenerationModels.swift */; };
+		737B1302C4281A45AC32B66B /* AudioPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8564FE8EED566A0751F8C4D0 /* AudioPlayerView.swift */; };
+		7437A1963A3D34184D31DCD3 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B67E265D39D86559FDA8DEF /* AudioManager.swift */; };
+		77C1FA08A340653313B1B82F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C60C6FB6794FCD77193348B /* SettingsView.swift */; };
+		89C6B85A833CDA48C72ECAE9 /* VoiceDesignView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62689D59A58F9ED103C9899C /* VoiceDesignView.swift */; };
+		8B76991AB3C9C67752E0E22B /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D88FF892C3DFAB62E943D3E1 /* AppState.swift */; };
+		AFC6E99F5FF689C4B5508143 /* GenerationModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67EB9EF5C85E2414E2E9225 /* GenerationModelsTests.swift */; };
+		D9FFE10D8EE72A52AF474F10 /* BackendService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6F64675C16DAC596EB70D1 /* BackendService.swift */; };
+		E0F091E4349CEBFB9E29EAA6 /* OmniVoiceMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A5481F5E4FF47F273755A5 /* OmniVoiceMacApp.swift */; };
+		E3B8BB1ECBEB31FBC9D2B31F /* VoiceCloningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0238926C838F36DD5C87CA6D /* VoiceCloningView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7C2FC057757085BF259C0A68 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E322A304566286DE3790976A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6287608F43EC122BC00447EF;
+			remoteInfo = OmniVoiceMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0238926C838F36DD5C87CA6D /* VoiceCloningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCloningView.swift; sourceTree = "<group>"; };
+		1B67E265D39D86559FDA8DEF /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		32A5481F5E4FF47F273755A5 /* OmniVoiceMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmniVoiceMacApp.swift; sourceTree = "<group>"; };
+		3C60C6FB6794FCD77193348B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		62689D59A58F9ED103C9899C /* VoiceDesignView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceDesignView.swift; sourceTree = "<group>"; };
+		8564FE8EED566A0751F8C4D0 /* AudioPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerView.swift; sourceTree = "<group>"; };
+		9210E0E513E45D8ACA0EAD09 /* NonVerbalToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NonVerbalToolbar.swift; sourceTree = "<group>"; };
+		BC87E07F98F2FF54CEE28C35 /* ProcessManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessManager.swift; sourceTree = "<group>"; };
+		C44E253E09D2E40B036DD9A8 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		C8A3C496A47A87B8C8C8344A /* OmniVoiceMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OmniVoiceMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD15C3920441AF632481061F /* GenerationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationModels.swift; sourceTree = "<group>"; };
+		D88FF892C3DFAB62E943D3E1 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		DCBC1D9E1370ECAC273A845B /* AutoVoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoVoiceView.swift; sourceTree = "<group>"; };
+		DF632852B4D2AC9B38358590 /* OmniVoiceMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OmniVoiceMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6265BDE10D403B3439F07AA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F67EB9EF5C85E2414E2E9225 /* GenerationModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerationModelsTests.swift; sourceTree = "<group>"; };
+		FE6F64675C16DAC596EB70D1 /* BackendService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		71AC1844B8746B063FCB6B0C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C8A3C496A47A87B8C8C8344A /* OmniVoiceMac.app */,
+				DF632852B4D2AC9B38358590 /* OmniVoiceMacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		79A7F21B0D004EBEB8CB5645 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D88FF892C3DFAB62E943D3E1 /* AppState.swift */,
+				CD15C3920441AF632481061F /* GenerationModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		7D0CB35E38F4B80D8E457604 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1B67E265D39D86559FDA8DEF /* AudioManager.swift */,
+				FE6F64675C16DAC596EB70D1 /* BackendService.swift */,
+				BC87E07F98F2FF54CEE28C35 /* ProcessManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8C9B0E801EA45D362F1EEED9 = {
+			isa = PBXGroup;
+			children = (
+				A066DA6768B859ABC28EA157 /* OmniVoiceMac */,
+				C67BC50F8EC25C78ECD8D320 /* Tests */,
+				71AC1844B8746B063FCB6B0C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A066DA6768B859ABC28EA157 /* OmniVoiceMac */ = {
+			isa = PBXGroup;
+			children = (
+				32A5481F5E4FF47F273755A5 /* OmniVoiceMacApp.swift */,
+				79A7F21B0D004EBEB8CB5645 /* Models */,
+				7D0CB35E38F4B80D8E457604 /* Services */,
+				ADAA3368B2CA6DF4651AC4F2 /* Views */,
+			);
+			path = OmniVoiceMac;
+			sourceTree = "<group>";
+		};
+		ADAA3368B2CA6DF4651AC4F2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8564FE8EED566A0751F8C4D0 /* AudioPlayerView.swift */,
+				DCBC1D9E1370ECAC273A845B /* AutoVoiceView.swift */,
+				E6265BDE10D403B3439F07AA /* ContentView.swift */,
+				9210E0E513E45D8ACA0EAD09 /* NonVerbalToolbar.swift */,
+				3C60C6FB6794FCD77193348B /* SettingsView.swift */,
+				C44E253E09D2E40B036DD9A8 /* SetupView.swift */,
+				0238926C838F36DD5C87CA6D /* VoiceCloningView.swift */,
+				62689D59A58F9ED103C9899C /* VoiceDesignView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C67BC50F8EC25C78ECD8D320 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				F67EB9EF5C85E2414E2E9225 /* GenerationModelsTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6287608F43EC122BC00447EF /* OmniVoiceMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5547B90B56E6927E7BE082C1 /* Build configuration list for PBXNativeTarget "OmniVoiceMac" */;
+			buildPhases = (
+				829EB210755A5F5AB6CB029E /* Sources */,
+				CAA227A84AE87461900A58E8 /* Copy Backend Files */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OmniVoiceMac;
+			packageProductDependencies = (
+			);
+			productName = OmniVoiceMac;
+			productReference = C8A3C496A47A87B8C8C8344A /* OmniVoiceMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CA8F7B3DBD5A4B3E75A98B49 /* OmniVoiceMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CBD7C23B4A66BFCF1D7AD110 /* Build configuration list for PBXNativeTarget "OmniVoiceMacTests" */;
+			buildPhases = (
+				DF1343B8AF8CE1CD970EF2D0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B2DD8474E972C692ED8F30CF /* PBXTargetDependency */,
+			);
+			name = OmniVoiceMacTests;
+			packageProductDependencies = (
+			);
+			productName = OmniVoiceMacTests;
+			productReference = DF632852B4D2AC9B38358590 /* OmniVoiceMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E322A304566286DE3790976A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6287608F43EC122BC00447EF = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 27A6F9A0B66BDF5543A57BE4 /* Build configuration list for PBXProject "OmniVoiceMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8C9B0E801EA45D362F1EEED9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 71AC1844B8746B063FCB6B0C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6287608F43EC122BC00447EF /* OmniVoiceMac */,
+				CA8F7B3DBD5A4B3E75A98B49 /* OmniVoiceMacTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CAA227A84AE87461900A58E8 /* Copy Backend Files */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Backend Files";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "mkdir -p \"${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend\"\ncp -R \"${SRCROOT}/backend/\" \"${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend/\"\nchmod +x \"${BUILT_PRODUCTS_DIR}/${CONTENTS_FOLDER_PATH}/Resources/backend/setup.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		829EB210755A5F5AB6CB029E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B76991AB3C9C67752E0E22B /* AppState.swift in Sources */,
+				7437A1963A3D34184D31DCD3 /* AudioManager.swift in Sources */,
+				737B1302C4281A45AC32B66B /* AudioPlayerView.swift in Sources */,
+				48315DFA3C7647A8DD5F9C02 /* AutoVoiceView.swift in Sources */,
+				D9FFE10D8EE72A52AF474F10 /* BackendService.swift in Sources */,
+				0FBBD261AAF2AAF4907D1FB3 /* ContentView.swift in Sources */,
+				5D7613AB7D3878B735A9A3EC /* GenerationModels.swift in Sources */,
+				09CA8C0D0F55C921F5889DB7 /* NonVerbalToolbar.swift in Sources */,
+				E0F091E4349CEBFB9E29EAA6 /* OmniVoiceMacApp.swift in Sources */,
+				3127D099F90D6E9EE6AB58F5 /* ProcessManager.swift in Sources */,
+				77C1FA08A340653313B1B82F /* SettingsView.swift in Sources */,
+				57FD8E9508D3E6D9AD260E43 /* SetupView.swift in Sources */,
+				E3B8BB1ECBEB31FBC9D2B31F /* VoiceCloningView.swift in Sources */,
+				89C6B85A833CDA48C72ECAE9 /* VoiceDesignView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF1343B8AF8CE1CD970EF2D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFC6E99F5FF689C4B5508143 /* GenerationModelsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B2DD8474E972C692ED8F30CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6287608F43EC122BC00447EF /* OmniVoiceMac */;
+			targetProxy = 7C2FC057757085BF259C0A68 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0DA2DA3A05CBEC194BD8ECBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aldushin.OmniVoiceMacTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVoiceMac.app/Contents/MacOS/OmniVoiceMac";
+			};
+			name = Debug;
+		};
+		4A4EC1C37720862958CB4047 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D700FC8A78C1CA31C0F93040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OmniVoiceMac/OmniVoiceMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = NO;
+				INFOPLIST_FILE = OmniVoiceMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aldushin.OmniVoiceMac;
+				PRODUCT_NAME = OmniVoice;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		D707F8AE55AC0F88A7881F3E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = OmniVoiceMac/OmniVoiceMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = NO;
+				INFOPLIST_FILE = OmniVoiceMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aldushin.OmniVoiceMac;
+				PRODUCT_NAME = OmniVoice;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		E4C2C19758E95724EA63C52F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E6941DB086D4AE0D60010788 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aldushin.OmniVoiceMacTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVoiceMac.app/Contents/MacOS/OmniVoiceMac";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		27A6F9A0B66BDF5543A57BE4 /* Build configuration list for PBXProject "OmniVoiceMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A4EC1C37720862958CB4047 /* Debug */,
+				E4C2C19758E95724EA63C52F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5547B90B56E6927E7BE082C1 /* Build configuration list for PBXNativeTarget "OmniVoiceMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D700FC8A78C1CA31C0F93040 /* Debug */,
+				D707F8AE55AC0F88A7881F3E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CBD7C23B4A66BFCF1D7AD110 /* Build configuration list for PBXNativeTarget "OmniVoiceMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0DA2DA3A05CBEC194BD8ECBA /* Debug */,
+				E6941DB086D4AE0D60010788 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E322A304566286DE3790976A /* Project object */;
+}
